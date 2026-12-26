@@ -49,9 +49,21 @@ Windows 版和 Linux 版用的是同一份游戏代码，但还没有在 Windows
 - 拿到“蒸汽邮包”后，在空中再按一次跳跃并按住，就能喷气上升。回头看看以前够不着的地方。
 - 觉得难，开新游戏时可以选“轻松”（伤害减半）。
 
+## 隐私
+
+游戏**不读取、不保存、也不发送** IP、地区、时区、语言、日期时间、设备型号等任何和隐私有关的内容。没有账号、Cookie、统计和广告。
+
+- **不能联网**：游戏页面带有安全策略，由浏览器禁止它连接任何网络地址；桌面版在外壳里再断一次网。
+- **存档只有游戏进度**：在哪张地图、体力、道具、剧情、游戏时长和死亡次数，只留在玩家自己的电脑上。
+- **只看窗口大小和按键**：用来缩放画面和操作，不保存。
+- **桌面版只存一个文件**：`saves.json`。Chromium 自己产生的文件放在临时目录，退出或崩溃后马上删掉。从 1.0.0 升级时，会先取出进度，再删掉旧版留下的缓存。
+- **改代码时也守得住**：`tools/privacy.mjs` 会检查代码、存档内容和运行时行为，违反了 `npm test` 就不通过。
+
+有一件事不归游戏管：在线版放在 GitHub Pages 上，GitHub [出于安全目的会记录访问者的 IP 地址](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)，网站作者关不掉。介意的话，下载 [`docs/play.html`](docs/play.html) 离线玩。
+
 ## 存档位置
 
-- 桌面版：Linux 在 `~/.config/DeepCourier`，Windows 在 `%APPDATA%\DeepCourier`
+- 桌面版：Linux 是 `~/.config/DeepCourier/saves.json`，Windows 是 `%APPDATA%\DeepCourier\saves.json`
 - 网页版：存在浏览器里，清除浏览器数据会一起清掉。桌面版和网页版的存档互不相通。
 
 ## 开发
@@ -62,13 +74,14 @@ npm run build        # 生成 build/index.html
 npm test             # 全部自动检查，约 20 秒（需要 Chrome，不在默认位置时用环境变量 CHROME 指定）
 npm run monkey       # 随机乱按测试，专抓报错、卡墙和卡剧情
 npm run package      # 生成 dist/ 里的单文件网页版、Windows 版和 Linux 版（第一次会下载 Electron）
-npm run site         # 用最新代码更新 docs/ 里的在线版，推送到 main 后网页自动更新
+npm run site         # 用最新代码更新 docs/ 里的在线版
+npm run deploy -- "改了什么"   # 跑完测试后更新在线版、提交并推送；提交时间用 UTC，不会带出你的时区
 ```
 
 - `src/engine` 引擎（输入、光照、字体、软件合成器）　`src/gfx` 程序化像素画　`src/game` 玩法　`src/data` 地图、剧情、音乐、音效
 - `tools/reach.mjs` 用真实的角色物理搜索每张地图，确认所有东西都拿得到、没有死角
 - `tools/story.mjs` 自动走完整条剧情线　`tools/bot.mjs` 让机器人打 BOSS，用来估计难度
-- `tools/web.mjs` 检查手柄和沙盒网页　`tools/desktop-check.mjs` 检查打包好的 Linux 版（加 `--real` 会在屏幕上弹窗并测试全屏）
+- `tools/privacy.mjs` 隐私检查　`tools/web.mjs` 检查手柄和沙盒网页　`tools/desktop-check.mjs` 检查打包好的 Linux 版（加 `--real` 会在屏幕上弹窗并测试全屏）
 - `tools/mapview.mjs <地图>` 导出整张地图的预览图
 
 ## 致谢与许可

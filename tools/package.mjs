@@ -14,7 +14,7 @@ if (targets.length) {
   const { packager } = await import('@electron/packager');
   await Promise.all(targets.map(async ([label, platform]) => {
     const stage = path.join(root, 'build', 'app-' + label); fs.rmSync(stage, { recursive: true, force: true }); fs.mkdirSync(stage, { recursive: true }); makeIcons(stage);
-    fs.writeFileSync(path.join(stage, 'index.html'), html); for (const f of ['main.cjs', 'preload.cjs']) fs.copyFileSync(path.join(root, 'desktop', f), path.join(stage, f)); fs.writeFileSync(path.join(stage, 'FONT-LICENSE.txt'), NOTICE);
+    fs.writeFileSync(path.join(stage, 'index.html'), html); for (const f of ['main.cjs', 'preload.cjs', 'cleanup.cjs']) fs.copyFileSync(path.join(root, 'desktop', f), path.join(stage, f)); fs.writeFileSync(path.join(stage, 'FONT-LICENSE.txt'), NOTICE);
     fs.writeFileSync(path.join(stage, 'package.json'), JSON.stringify({ name: P.name, productName: NAME, version: P.version, description: P.description, main: 'main.cjs' }, null, 2));
     const [out] = await packager({ dir: stage, out: path.join(root, 'build', 'pack'), name: NAME, platform, arch: 'x64', electronVersion: ELECTRON, asar: true, overwrite: true, prune: false, quiet: true, icon: path.join(stage, 'icon'), appVersion: P.version, win32metadata: { ProductName: '地底邮差', FileDescription: '地底邮差', CompanyName: '-', InternalName: NAME, OriginalFilename: NAME + '.exe' } });
     // 只保留中英文界面资源，减小体积

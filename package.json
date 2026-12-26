@@ -1,7 +1,7 @@
 {
   "name": "deep-courier",
   "productName": "地底邮差",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "地底邮差 —— 一款洞窟探索动作游戏",
   "homepage": "https://pierrepegand-a11y.github.io/deep-courier/",
   "repository": {
@@ -15,7 +15,9 @@
     "test": "node tools/test.mjs",
     "monkey": "node tools/monkey.mjs",
     "package": "node tools/package.mjs",
-    "site": "node tools/site.mjs"
+    "site": "node tools/site.mjs",
+    "privacy": "node tools/privacy.mjs",
+    "deploy": "node tools/deploy.mjs"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",

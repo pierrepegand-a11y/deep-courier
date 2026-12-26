@@ -21,8 +21,14 @@
 
 【存档】
   红色邮筒可以存档，游戏不会自动存档。
-  Windows：%APPDATA%\DeepCourier
-  Linux：  ~/.config/DeepCourier
+  Windows：%APPDATA%\DeepCourier\saves.json
+  Linux：  ~/.config/DeepCourier/saves.json
+
+【隐私】
+  游戏完全不联网，不读取、不保存、不发送 IP、地区、时区、语言、
+  日期时间、设备型号等任何和隐私有关的内容。
+  游戏只保存 saves.json 这一个文件，里面只有游戏进度和设置。
+  如果玩过 1.0.0 版：第一次启动时会取出原来的进度，再删掉旧版留下的缓存。
 
 【许可】
   字体 Fusion Pixel Font（TakWolf 等），SIL OFL 1.1，见 FONT-LICENSE.txt

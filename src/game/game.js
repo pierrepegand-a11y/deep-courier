@@ -28,6 +28,12 @@ const SOON = { landing: ['village'], village: ['moss', 'alarm', 'sad'], moss: ['
 const SLOT = (n) => `deep-courier.slot${n}`;
 export const readSlot = (n) => { try { const s = JSON.parse(storage.get(SLOT(n)) || 'null'); return s && s.v === 1 ? s : null; } catch { return null; } };
 export const eraseSlot = (n) => storage.del(SLOT(n));
+// 隐私：存档只有游戏进度，不记日期和时间。“最近玩的是哪一格”靠递增的序号 seq 判断
+const lastSeq = () => Math.max(0, ...[0, 1, 2].map((i) => readSlot(i)?.seq || 0));
+{ // 旧版存档带有保存时间：换成先后序号，把时间删掉，进度不变
+  const old = [0, 1, 2].map((i) => [i, readSlot(i)]).filter(([, s]) => s && 'when' in s).sort((a, b) => a[1].when - b[1].when); let q = lastSeq();
+  for (const [i, s] of old) { delete s.when; s.seq = ++q; storage.set(SLOT(i), JSON.stringify(s)); } if (storage.get('deep-courier.clear') !== null) storage.del('deep-courier.clear');
+}
 
 export class Game {
   constructor(input) { this.in = input; this.t = 0; this.runner = new Runner(); this.lights = new Lights(W, H); this.fade = { v: 1, to: 0, sp: 1 / 18 }; this.fx = new Fx(this); this.ui = new UI(this); this.ents = []; this.shots = []; this.eshots = []; this.cam = { x: 0, y: 0 }; this.stats = { kills: 0, hurt: 0 }; this.menu = null; this.god = false; this.introSeen = {}; this.over = null; this.iris = null; this.look = 0; this.done = null; this.dark = 0; }
@@ -37,7 +43,7 @@ export class Game {
   get scripted() { return this.runner.busy || !!this.ui.box || !!this.ui.paper; }
   get locked() { return this.scripted; }
   start(S) { this.S = S; this.p = new Player(this); this.over = null; this.menu = null; this.runner.clear(); this.ui = new UI(this); this.ui.hpShow = S.hp; this.fade = { v: 1, to: 0, sp: 1 / 24 }; this.loadMap(S.map, S.pos || S.at); }
-  save() { const S = this.S; S.map = this.world.id; S.pos = { x: this.p.x, y: this.p.y }; S.when = Date.now(); S.area = this.world.def.name; storage.set(SLOT(S.slot), JSON.stringify(S)); this.last = JSON.stringify(S); }
+  save() { const S = this.S; S.map = this.world.id; S.pos = { x: this.p.x, y: this.p.y }; S.seq = lastSeq() + 1; S.area = this.world.def.name; storage.set(SLOT(S.slot), JSON.stringify(S)); this.last = JSON.stringify(S); }
   run(gen, o) { return this.runner.start(gen, o); }
   *travel(to, at, o = {}) { yield* fadeOut(this, o.n || 14); this.loadMap(to, at); yield 6; yield* fadeIn(this, o.n || 14); }
   loadMap(id, at) {

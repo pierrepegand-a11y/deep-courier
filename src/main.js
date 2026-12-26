@@ -33,5 +33,5 @@ function frame(now) {
 }
 document.addEventListener('visibilitychange', () => { suspend(document.hidden); last = performance.now(); if (document.hidden && scene instanceof Game && !scene.scripted && !scene.menu && !scene.over) scene.in._queue.add('Escape'); });
 host.resize(); toTitle(); cv.focus(); requestAnimationFrame((t) => { last = t; frame(t); });
-const DEBUG = /[#&]debug/.test(location.hash); if (!DEBUG) R.seed(Date.now()); // 测试时用固定随机种子，正常游玩每次不同
+const DEBUG = /[#&]debug/.test(location.hash); if (!DEBUG) R.seed((Math.random() * 4294967296) >>> 0); // 测试时用固定随机种子，正常游玩每次不同
 if (DEBUG) window.__dc = { audioOn, nowPlaying, get scene() { return scene; }, set scene(v) { scene = v; }, input, step, render, Game, Title, Ending, toTitle, buf, manual(v = true) { auto = !v; }, run(n) { for (let i = 0; i < n; i++) step(); render(); }, start(o = {}) { const S = Game.fresh(0, 1); Object.assign(S, o); const g = new Game(input); scene = g; g.start(S); return g; } };

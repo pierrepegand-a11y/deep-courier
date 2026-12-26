@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>地底邮差 · 在线玩</title>
 <meta name="description" content="一款《洞窟物语》式的 2D 像素动作探索游戏。你是邮差知更，要把一封迟到三十年的信送到大井最底下。打开网页就能玩。">
@@ -68,7 +70,7 @@ figcaption{margin-top:14px;color:var(--soft)}
 .shots figcaption{margin-top:9px;line-height:1.5}
 .shots b{display:block;color:var(--ink);font-size:18px}
 .src{align-items:start}
-.src p+*{margin-top:18px}
+.src p+*{margin-top:14px}
 pre{padding:16px 18px;overflow-x:auto;background:#1c1826;color:#f6efdc;font:15px/1.7 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;border-radius:4px}
 footer{padding:72px 24px 40px;font-size:15px;color:var(--soft);text-align:center}
 
@@ -147,6 +149,19 @@ footer{padding:72px 24px 40px;font-size:15px;color:var(--soft);text-align:center
       <p>想在 Windows 或 Linux 上离线玩，装好 Node.js，下载源代码，在文件夹里运行下面两行，成品会出现在 <code>dist</code> 里。</p>
       <pre tabindex="0">npm install
 npm run package</pre>
+    </div>
+  </section>
+
+  <section class="two src" id="privacy">
+    <div>
+      <h2>隐私</h2>
+      <p>游戏不读取、不保存，也不发送你的 IP、地区、时区、语言、游玩日期或设备型号。没有账号、Cookie、统计和广告，游戏页面还被设置成不能连接任何网络地址。</p>
+      <p>存档里只有游戏进度，留在你自己的浏览器里，清除本站数据就会一起删掉。</p>
+    </div>
+    <div>
+      <h2>GitHub 会记录 IP</h2>
+      <p>这个网页放在 GitHub 的服务器上。<a href="https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub 说明</a>，出于安全目的，它会记录每位访问者的 IP 地址。这不是游戏做的，但我们关不掉。</p>
+      <p>介意的话，可以<a href="play.html" download="DeepCourier.html">把游戏下载下来</a>，以后不联网也能玩。</p>
     </div>
   </section>
 </main>

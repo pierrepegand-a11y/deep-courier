@@ -111,7 +111,7 @@ class Credits {
 export class Ending {
   constructor(input, S) {
     this.in = input; this.S = S; this.t = 0; this.done = null; this.runner = new Runner(); this.L = new Lights(W, H); this.fade = { v: 1, to: 1, sp: 1 / 60, col: '#ffffff' }; this.cap = null; if (!art) art = makeArt(); this.g = { in: input, t: 0, S, p: { y: 0, air: 100 }, cam: { y: 0 } }; this.ui = new UI(this.g); this.scene = null; this.runner.start(this.script());
-    try { storage.set('deep-courier.clear', JSON.stringify({ when: Date.now(), time: S.time, deaths: S.deaths, letters: S.letters || 0 })); const k = `deep-courier.slot${S.slot}`, s = JSON.parse(storage.get(k) || 'null'); if (s) { s.clear = 1; storage.set(k, JSON.stringify(s)); } } catch { /* 存储不可用时忽略 */ }
+    try { const k = `deep-courier.slot${S.slot}`, s = JSON.parse(storage.get(k) || 'null'); if (s) { s.clear = 1; storage.set(k, JSON.stringify(s)); } } catch { /* 存储不可用时忽略 */ }
   }
   stars(c, a, dy = 0, extra = 0) { for (let i = 0; i < 70 + extra * 130; i++) { const x = hash2(i, 3, 1) * W, y = hash2(i, 5, 1) * 150 + dy, tw = 0.6 + 0.4 * Math.sin(this.t / (12 + hash2(i, 8, 1) * 30) + i); c.globalAlpha = a * tw * (i < 70 ? 1 : extra); c.fillStyle = ['#ffffff', '#fbe8b0', '#a8c8ff'][i % 3]; c.fillRect(x | 0, y | 0, 1, 1); if (hash2(i, 6, 1) > 0.88) { c.globalAlpha *= 0.6; c.fillRect((x | 0) - 1, y | 0, 3, 1); c.fillRect(x | 0, (y | 0) - 1, 1, 3); } } if (extra > 0) { c.globalAlpha = extra; sprC(c, 'spark', 2 + ((this.t >> 4) & 1), 86, 44 + dy); sprC(c, 'spark', 1, 86, 44 + dy); } c.globalAlpha = 1; }
   *say(s, n = 170) { this.cap = { s, t: 0, n }; yield n + 16; this.cap = null; yield 14; }

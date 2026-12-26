@@ -30,7 +30,7 @@ export class Title {
     if (host.quit) list.push({ label: '退出', act: () => host.quit() }); this.main = new ListMenu(this.in, list); this.set = new ListMenu(this.in, settingsItems(() => { this.page = 'main'; }));
     this.diff = new ListMenu(this.in, [{ label: '轻松', d: '受到的伤害减半，适合看故事', act: () => this.begin(0) }, { label: '普通', d: '推荐第一次游玩', act: () => this.begin(1) }, { label: '困难', d: '井底可不会手下留情', act: () => this.begin(2) }], { i: 1 }); this.confirm = new ListMenu(this.in, [{ label: '覆盖并重新开始', act: () => { eraseSlot(this.sel); this.page = 'diff'; } }, { label: '取消', act: () => { this.page = 'slots'; } }], { i: 1 });
   }
-  latest() { let b = 0, w = -1; for (let i = 0; i < 3; i++) { const s = readSlot(i); if (s && s.when > w) { w = s.when; b = i; } } return b; }
+  latest() { let b = 0, w = -1; for (let i = 0; i < 3; i++) { const s = readSlot(i); if (s && (s.seq || 0) > w) { w = s.seq || 0; b = i; } } return b; }
   begin(d) { this.out = () => this.startGame(Game.fresh(this.sel, d)); this.g.fade.to = 1; this.g.fade.sp = 1 / 30; music(null, 0.8); }
   update() {
     this.t++; const g = this.g, I = this.in; g.t++; const F = g.fade; F.v = F.v < F.to ? Math.min(F.to, F.v + F.sp) : Math.max(F.to, F.v - F.sp); if (this.out) { if (F.v >= 1) { const o = this.out; this.out = null; o(); } g.fx.update(); return; }
