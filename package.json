@@ -1,0 +1,25 @@
+{
+  "name": "deep-courier",
+  "productName": "地底邮差",
+  "version": "1.0.0",
+  "description": "地底邮差 —— 一款洞窟探索动作游戏",
+  "homepage": "https://pierrepegand-a11y.github.io/deep-courier/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pierrepegand-a11y/deep-courier.git"
+  },
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "monkey": "node tools/monkey.mjs",
+    "package": "node tools/package.mjs",
+    "site": "node tools/site.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0"
+  }
+}

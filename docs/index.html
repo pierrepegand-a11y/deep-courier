@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地底邮差 · 在线玩</title>
+<meta name="description" content="一款《洞窟物语》式的 2D 像素动作探索游戏。你是邮差知更，要把一封迟到三十年的信送到大井最底下。打开网页就能玩。">
+<meta name="theme-color" content="#060509">
+<meta property="og:type" content="website">
+<meta property="og:title" content="地底邮差">
+<meta property="og:description" content="把一封迟到三十年的信，送到大井最底下。2D 像素动作探索游戏，打开网页就能玩。">
+<meta property="og:url" content="https://pierrepegand-a11y.github.io/deep-courier/">
+<meta property="og:image" content="https://pierrepegand-a11y.github.io/deep-courier/img/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:light;--night:#060509;--paper:#efe6cf;--sheet:#faf4e2;--ink:#2a2030;--soft:#5b4c5c;--red:#c8433f;--blue:#3f68b5;--lamp:#fbd45c;
+  --stripe:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--sheet) 14px 28px,var(--blue) 28px 42px,var(--sheet) 42px 56px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
+h1,h2,p,dl,dd,figure,pre{margin:0}
+h2{font-size:30px;line-height:1.2;margin-bottom:24px}
+a{color:#2c4b90}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* 上半页：井 */
+.well{position:relative;display:flex;flex-direction:column;align-items:center;min-height:min(100vh,62vw + 330px);min-height:min(100svh,62vw + 330px);padding:26px 16px 0;overflow:hidden;color:#f6efdc;background:var(--night) url(img/well.png) center bottom/2304px auto no-repeat;image-rendering:pixelated}
+.well :focus-visible{outline-color:var(--lamp)}
+.top{position:relative;z-index:1;text-align:center;max-width:680px;text-shadow:0 2px 0 var(--night),0 0 14px var(--night)}
+h1{font-size:38px;line-height:1.15;letter-spacing:.06em}
+.top p{margin-top:8px;font-size:18px}
+.box{position:relative;margin:24px 0 62px;width:min(1120px,94vw,calc((100vh - 330px)*16/9));width:min(1120px,94vw,calc((100svh - 330px)*16/9));min-width:min(600px,94vw);border:3px solid #c7dcd0;outline:3px solid var(--night);background:var(--night);box-shadow:0 0 0 6px rgba(6,5,9,.55),0 14px 26px rgba(0,0,0,.6)}
+.box::before{content:"";display:block;height:9px;background:var(--stripe)}
+.box>iframe,.box>a{display:block;width:100%;aspect-ratio:16/9;border:0}
+.rope{position:absolute;bottom:calc(100% + 3px);width:8px;height:100vh;background:repeating-linear-gradient(-58deg,#a07a52 0 5px,#5b422d 5px 9px);box-shadow:inset 2px 0 0 rgba(255,235,190,.16),inset -2px 0 0 rgba(0,0,0,.35)}
+.rope:nth-of-type(1){left:34px}.rope:nth-of-type(2){right:34px}
+.box>a{position:relative;color:#fff;text-decoration:none}
+.box>a img{display:block;width:100%;height:100%;object-fit:cover}
+.bar{position:relative;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;width:100%;min-height:128px;margin-top:auto;padding:14px 8px 18px;text-align:center}
+.bar p{flex-basis:100%;font-size:16px;color:#ded6c4;text-shadow:0 1px 0 #000,0 0 10px #000}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:2px solid var(--night);border-radius:4px;background:var(--lamp);color:#2a1a08;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #a06a1c}
+.btn:hover{background:#ffe07a}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a06a1c}
+.btn.alt{background:#26213a;color:#f6efdc;box-shadow:0 4px 0 #100d1a;border-color:#6d6a86}.btn.alt:hover{background:#352e50}
+.touch-only{display:none}
+.touch .touch-only{display:block}.touch .btn.touch-only{display:inline-flex}.touch .bar p{order:-1}.touch .desk-only{display:none}
+
+/* 下半页：信纸 */
+main,footer{background:var(--paper)}
+main::before{content:"";display:block;height:16px;background:var(--stripe)}
+section{max-width:1160px;margin:0 auto;padding:72px 24px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.keys>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;padding:9px 0;border-bottom:1px solid #d3c6a6}
+.keys dt{display:flex;gap:6px}
+kbd{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 9px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:6px;background:var(--sheet);font:700 15px/1 inherit;font-family:inherit}
+dd kbd,.note kbd{min-width:0;height:27px;padding:0 7px;border-bottom-width:3px;font-size:13px;margin:0 2px}
+.note{margin-top:20px;color:var(--soft)}
+.env{position:relative;container-type:inline-size;aspect-ratio:8/5;padding:14px;background:var(--stripe);box-shadow:0 14px 30px -12px rgba(60,40,20,.55);transform:rotate(1.4deg)}
+.env>div{position:relative;height:100%;background:var(--sheet)}
+.addr{position:absolute;left:8%;bottom:9%;font-size:22px;font:500 5.3cqw/1.6 "Kaiti SC","STKaiti","KaiTi","AR PL UKai CN",serif;color:#3a3050}
+.addr b{display:block;padding-left:2em;font-size:1.35em}
+.stamp{position:absolute;right:5%;top:7%;width:108px;height:132px;width:round(24cqw,12px);height:round(29cqw,12px);padding:9px;background:#fff;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle at 50% 50%,#0000 3.6px,#000 4px) -6px -6px/12px 12px;mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle at 50% 50%,#0000 3.6px,#000 4px) -6px -6px/12px 12px}
+.stamp i{display:block;height:100%;background:url(img/village.png) 33.6% 30%/430px auto;background-size:94cqw auto}
+.mark{position:absolute;right:21%;top:9%;width:29cqw;transform:rotate(-14deg);opacity:.78}
+figcaption{margin-top:14px;color:var(--soft)}
+.letter figcaption{margin-top:26px;text-align:center}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:2px solid var(--ink);background:var(--night)}
+.shots figcaption{margin-top:9px;line-height:1.5}
+.shots b{display:block;color:var(--ink);font-size:18px}
+.src{align-items:start}
+.src p+*{margin-top:18px}
+pre{padding:16px 18px;overflow-x:auto;background:#1c1826;color:#f6efdc;font:15px/1.7 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;border-radius:4px}
+footer{padding:72px 24px 40px;font-size:15px;color:var(--soft);text-align:center}
+
+@media(max-width:1000px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.two{gap:40px}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.letter{max-width:480px;margin:0 auto}.rope{display:none}section{padding-top:56px}}
+@media(max-width:560px){body{font-size:16px}h1{font-size:32px}h2{font-size:26px}.top p{font-size:17px}.shots{grid-template-columns:minmax(0,1fr)}.keys>div{grid-template-columns:104px minmax(0,1fr);gap:12px}}
+.touch .well{min-height:0;padding-top:40px}
+</style>
+</head>
+<body>
+<header class="well">
+  <div class="top">
+    <h1>地底邮差</h1>
+    <p>你是邮差知更，要把一封迟到三十年的信，送到一口大井的最底下。</p>
+  </div>
+  <div class="box">
+    <span class="rope"></span><span class="rope"></span>
+    <a id="stage" href="play.html"><img src="img/cover.png" alt="游戏标题画面：黑蓝色的洞窟里，“地底邮差”四个金色像素大字"></a>
+  </div>
+  <div class="bar">
+    <button class="btn desk-only" id="full" type="button">全屏玩</button>
+    <a class="btn alt desk-only" href="play.html" target="_blank" rel="noopener">在新标签页打开</a>
+    <a class="btn alt touch-only" href="play.html">已接键盘或手柄，打开游戏</a>
+    <p class="desk-only">点一下画面就能操作。按住 Esc 可以退出全屏。</p>
+    <p class="touch-only">这个游戏要用键盘或手柄，手机上没有触屏按键，请用电脑打开本页。</p>
+  </div>
+</header>
+
+<main>
+  <section class="two">
+    <div>
+      <h2>按键</h2>
+      <dl class="keys">
+        <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>走路</dd></div>
+        <div><dt><kbd>Z</kbd></dt><dd>跳，按得越久跳得越高；菜单里是确认</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>射击，按住<kbd>↑</kbd>朝上打，空中按住<kbd>↓</kbd>朝下打</dd></div>
+        <div><dt><kbd>↓</kbd></dt><dd>说话、开门、看告示，在红色邮筒前存档</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd>换武器</dd></div>
+        <div><dt><kbd>Tab</kbd><kbd>M</kbd></dt><dd>背包、地图</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>暂停</dd></div>
+      </dl>
+      <p class="note">也可以用 WASD 走路，K 跳，J 射击，或者接一个 Xbox 手柄。游戏不会自动存档，存档留在你的浏览器里。</p>
+    </div>
+    <figure class="letter">
+      <div class="env" role="img" aria-label="一个旧信封，贴着灯芯村的邮票，收件人写着：大井井底，守灯人">
+        <div>
+          <p class="addr">寄：大井　井底<b>守灯人　收</b></p>
+          <span class="stamp"><i></i></span>
+          <svg class="mark" viewBox="0 0 132 90" fill="none" stroke="#3a3050" stroke-width="2.4" aria-hidden="true"><circle cx="45" cy="45" r="41"/><circle cx="45" cy="45" r="29"/><path d="M90 26q7-6 14 0t14 0 14 0M90 38q7-6 14 0t14 0 14 0M90 50q7-6 14 0t14 0 14 0M90 62q7-6 14 0t14 0 14 0"/><text x="45" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="#3a3050" stroke="none">必达</text></svg>
+        </div>
+      </div>
+      <figcaption>背面用铅笔写着一行小字：<br>“灯要是还亮着，请替我交给他。”</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>井里有什么</h2>
+    <div class="shots">
+      <figure><img src="img/village.png" width="768" height="432" loading="lazy" alt="灯芯村：蘑菇屋顶的茶馆和亮着灯的工坊，知更站在门前"><figcaption><b>灯芯村</b>二十三个萤民，围着一盏大灯过日子。</figcaption></figure>
+      <figure><img src="img/rival.png" width="768" height="432" loading="lazy" alt="苔光洞里，阿闪开着黄色飞车拦住去路，对话框写着：国营邮局居然还没倒闭呐"><figcaption><b>阿闪</b>极速达的金牌快递员，非要抢你的信。</figcaption></figure>
+      <figure><img src="img/king.png" width="768" height="432" loading="lazy" alt="知更跳在半空，朝一只红伞白点的巨大蘑菇开枪"><figcaption><b>菌王　咕咚</b>呼噜打得很响，帽子底下压着一双工装靴。</figcaption></figure>
+      <figure><img src="img/fish.png" width="768" height="432" loading="lazy" alt="灯笼湖水下，知更在气泡里朝一条长着利齿、头顶挂灯的大鱼射出纸飞机"><figcaption><b>灯笼鲛</b>它头上的灯灭掉的时候，别站着不动。</figcaption></figure>
+      <figure><img src="img/press.png" width="768" height="432" loading="lazy" alt="齿轮工厂里，天花板上的机械眼撒下一圈火球"><figcaption><b>双子冲床</b>工厂安全守则第一条：不要站在冲压机下面。</figcaption></figure>
+      <figure><img src="img/crater.png" width="768" height="432" loading="lazy" alt="紫色的星坑，岩石里透出蓝光，知更站在红色邮筒旁边"><figcaption><b>星坑</b>很久很久以前，有颗星星掉在这里。</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="two src">
+    <div>
+      <h2>源代码</h2>
+      <p>游戏里没有图片和音频文件，像素画、地形、音乐和音效都是代码算出来的，也没有用现成的游戏引擎。</p>
+      <p><a class="btn" href="https://github.com/pierrepegand-a11y/deep-courier">在 GitHub 上看代码</a></p>
+    </div>
+    <div>
+      <h2>桌面版</h2>
+      <p>想在 Windows 或 Linux 上离线玩，装好 Node.js，下载源代码，在文件夹里运行下面两行，成品会出现在 <code>dist</code> 里。</p>
+      <pre tabindex="0">npm install
+npm run package</pre>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>玩法致敬《洞窟物语》（开发室 Pixel），没有使用原作素材，和原作者没有关联。</p>
+  <p>字体：<a href="https://github.com/TakWolf/fusion-pixel-font">Fusion Pixel Font</a>（TakWolf 等），<a href="font-license.txt">SIL OFL 1.1</a></p>
+</footer>
+<script>
+{
+  const stage = document.getElementById('stage'), touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  document.documentElement.classList.toggle('touch', touch);
+  if (!touch) { // 有键盘的设备：把封面换成真正的游戏
+    const game = document.createElement('iframe'); game.src = 'play.html'; game.title = '地底邮差（游戏画面）'; game.allow = 'fullscreen; gamepad; autoplay';
+    game.tabIndex = -1; // 游戏要用 Tab 键开背包，所以不让键盘焦点误入，免得出不来
+    stage.replaceWith(game);
+    document.getElementById('full').addEventListener('click', async () => {
+      try { await game.requestFullscreen(); navigator.keyboard?.lock?.(['Escape']).catch(() => {}); } catch { location.href = 'play.html'; return; } // 锁住 Esc，让它在游戏里继续当暂停键
+      game.contentWindow.focus();
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) navigator.keyboard?.unlock?.(); });
+  }
+}
+</script>
+</body>
+</html>
